@@ -5,6 +5,7 @@ import java.util.List;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 @Entity
 @Table(name = "artists")
@@ -21,6 +22,7 @@ public class Artist {
     @Size(min = 2, max = 60, message = "The lastname must be between 2 and 60 characters long.")
     private String lastname;
 
+    @JsonIgnore
     @ManyToMany(mappedBy = "artists")
     private List<Type> types = new ArrayList<>();
 
